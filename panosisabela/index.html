@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Παναγιώτης &amp; Ισαβέλα — Γαμήλια Πρόσκληση</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A96E;--gold-l:#E8D5A3;--gold-d:#A8854A;
+  --ivory:#FDFAF4;--cream:#F5EFE0;--dark:#2C2418;--mid:#5C4A2A;--light:#8B7355;
+  --glass:rgba(253,250,244,.68);--gb:rgba(201,169,110,.22);
+}
+html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;background:var(--ivory);color:var(--dark)}
+
+/* ── BOKEH BACKGROUND ── */
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(145deg,#FDF8F0 0%,#FAF3E8 40%,#F5ECD8 70%,#FDF8F0 100%);overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);animation:orb 22s ease-in-out infinite}
+.orb:nth-child(1){width:440px;height:440px;background:radial-gradient(circle,rgba(212,175,122,.48) 0%,transparent 70%);top:-10%;left:-5%;animation-duration:28s}
+.orb:nth-child(2){width:320px;height:320px;background:radial-gradient(circle,rgba(232,213,163,.38) 0%,transparent 70%);top:18%;right:-6%;animation-duration:20s;animation-delay:-6s}
+.orb:nth-child(3){width:520px;height:520px;background:radial-gradient(circle,rgba(253,248,235,.68) 0%,transparent 70%);bottom:-14%;left:24%;animation-duration:24s;animation-delay:-12s}
+.orb:nth-child(4){width:240px;height:240px;background:radial-gradient(circle,rgba(201,169,110,.32) 0%,transparent 70%);top:54%;left:14%;animation-duration:18s;animation-delay:-4s}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(24px,-20px) scale(1.04)}66%{transform:translate(-20px,24px) scale(.96)}}
+
+/* ── ENVELOPE SCREEN ── */
+#envScreen{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .7s ease}
+#envScreen.fade-out{opacity:0;pointer-events:none}
+.env-pre{font-size:.65rem;font-weight:500;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fadeUp .8s ease forwards .4s}
+.env-container{position:relative;width:min(480px,88vw);cursor:pointer;perspective:1400px}
+.env-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 36px rgba(44,36,24,.13))}
+.env-flap{position:absolute;top:0;left:0;right:0;height:59.5%;transform-origin:top center;transition:transform 1.25s cubic-bezier(.4,0,.18,1);z-index:5}
+.env-flap svg{width:100%;height:100%;display:block}
+.env-container.open .env-flap{transform:rotateX(-180deg)}
+.seal{
+  position:absolute;top:calc(59.5% - 30px);left:50%;transform:translateX(-50%);
+  width:60px;height:60px;border-radius:50%;
+  background:conic-gradient(from 0deg,#7A5C2A,#C9A96E,#E8D5A3,#C9A96E,#7A5C2A);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-style:italic;color:#FFF8EC;font-size:.88rem;font-weight:500;
+  box-shadow:0 0 0 3px rgba(201,169,110,.3),0 0 0 5px rgba(201,169,110,.1),0 6px 22px rgba(0,0,0,.2);
+  z-index:10;cursor:pointer;transition:transform .5s ease,opacity .5s ease;
+}
+.env-inner{
+  position:absolute;top:14%;left:0;right:0;text-align:center;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .55s ease 1s,transform .55s ease 1s;pointer-events:none;z-index:3;
+}
+.env-container.open .env-inner{opacity:1;transform:translateY(0)}
+.env-inner-mono{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;color:var(--gold-d);letter-spacing:.05em}
+.env-inner-date{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--light);margin-top:.45rem}
+.open-btn{
+  background:none;border:1px solid rgba(201,169,110,.7);padding:.8rem 2.2rem;
+  font-family:'Montserrat',sans-serif;font-size:.64rem;font-weight:500;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold-d);cursor:pointer;
+  display:flex;align-items:center;gap:.7rem;transition:all .3s;
+  opacity:0;animation:fadeUp .8s ease forwards 1.1s;
+}
+.open-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.open-btn svg{stroke:currentColor;fill:none;stroke-width:1.8;width:14px;height:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MUSIC BUTTON ── */
+#musicBtn{
+  position:fixed;bottom:1.6rem;left:1.6rem;z-index:300;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--gb);
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .35s;
+  box-shadow:0 4px 18px rgba(44,36,24,.1);
+}
+#musicBtn:hover{background:rgba(201,169,110,.18);border-color:var(--gold)}
+#musicBtn svg{stroke:var(--gold-d);fill:none;stroke-width:1.8;width:18px;height:18px;flex-shrink:0}
+/* waveform bars shown when playing */
+.waves{display:flex;align-items:center;gap:2px;height:18px}
+.waves span{display:block;width:3px;border-radius:2px;background:var(--gold-d);animation:wavebar 1s ease-in-out infinite}
+.waves span:nth-child(1){height:6px;animation-delay:0s}
+.waves span:nth-child(2){height:14px;animation-delay:.15s}
+.waves span:nth-child(3){height:10px;animation-delay:.3s}
+.waves span:nth-child(4){height:16px;animation-delay:.1s}
+.waves span:nth-child(5){height:7px;animation-delay:.25s}
+@keyframes wavebar{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+#musicBtn.paused .waves span{animation-play-state:paused}
+
+/* ── NAV DOTS ── */
+#navDots{position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:.6rem;z-index:200}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(201,169,110,.28);border:1px solid rgba(201,169,110,.5);cursor:pointer;transition:all .3s}
+.dot.on{background:var(--gold);transform:scale(1.5);border-color:var(--gold)}
+
+/* ── PAGES ── */
+#mainInv{position:fixed;inset:0;z-index:50;opacity:0;pointer-events:none;transition:opacity .7s ease}
+#mainInv.visible{opacity:1;pointer-events:all}
+.page{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow:hidden;text-align:center}
+.page.show{display:flex}
+
+/* ── SHARED ── */
+.eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.85rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3rem);font-weight:400;color:var(--dark);line-height:1.1;margin-bottom:.2rem}
+.sec-title em{font-style:italic;color:var(--gold-d)}
+.sub-heading{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:400;color:var(--dark);font-style:italic}
+.divider{display:flex;align-items:center;gap:.9rem;margin:1.2rem auto;width:200px;flex-shrink:0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.78rem 1.8rem;
+  border:1px solid var(--gold);color:var(--gold-d);font-size:.64rem;font-weight:600;
+  letter-spacing:.26em;text-transform:uppercase;text-decoration:none;background:transparent;transition:all .3s;
+}
+.cta-btn:hover{background:var(--gold);color:#fff}
+.cta-btn svg{stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0;width:12px;height:12px}
+.map-frame{width:100%;border:1px solid var(--gb);overflow:hidden;flex-shrink:0}
+.map-frame iframe{width:100%;height:100%;display:block;border:none;filter:sepia(15%) saturate(1.04) brightness(1.02)}
+.scroll-cue{
+  position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  opacity:.5;animation:scrollbob 2.2s ease-in-out infinite;pointer-events:none;
+}
+.scroll-cue span{font-size:.54rem;letter-spacing:.25em;text-transform:uppercase;color:var(--light)}
+.scroll-cue svg{stroke:var(--gold);fill:none;stroke-width:1.5;width:16px;height:16px}
+@keyframes scrollbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ── PAGE 1 — ΤΕΛΕΤΗ ── */
+#p1{background:linear-gradient(150deg,#FDF8F0,#F8F2E6,#F2E8D2)}
+.p1-inner{display:flex;flex-direction:column;align-items:center;gap:.9rem;max-width:600px;width:100%}
+.p1-orn{display:flex;align-items:center;gap:.7rem;width:120px;margin:0 auto}
+.p1-orn::before,.p1-orn::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,169,110,.55),transparent)}
+.p1-orn-dot{width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.p1-invite{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,2.5vw,1.4rem);font-style:italic;color:var(--mid);line-height:1.5}
+.p1-big{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:400;color:var(--dark);line-height:1.05}
+.ci-list{display:flex;flex-direction:column;gap:.7rem;width:100%;max-width:480px}
+.ci-row{display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;background:rgba(255,255,255,.52);border:1px solid rgba(201,169,110,.14);text-align:left}
+.ci-ico{width:34px;height:34px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,.12),rgba(232,213,163,.18));border:1px solid rgba(201,169,110,.2);display:flex;align-items:center;justify-content:center}
+.ci-ico svg{stroke:var(--gold-d);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:15px;height:15px}
+.ci-label{font-size:.54rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.18rem}
+.ci-val{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--dark);line-height:1.3}
+.ci-sub{font-size:.74rem;color:var(--light);margin-top:.1rem;font-style:italic}
+.p1-map{height:clamp(160px,22vh,210px)}
+
+/* ── PAGE 2 — ΔΕΞΙΩΣΗ ── */
+#p2{background:linear-gradient(150deg,#FAF4EC,#F4EBD8,#EDE0C8)}
+.p2-inner{display:flex;flex-direction:column;align-items:center;gap:.9rem;max-width:600px;width:100%}
+.p2-intro{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--mid)}
+.venue-big{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,2.9rem);font-weight:500;color:var(--dark);line-height:1.1}
+.venue-loc{display:flex;align-items:center;justify-content:center;gap:.45rem;font-size:.84rem;color:var(--light);font-style:italic}
+.venue-loc svg{stroke:var(--gold);fill:none;stroke-width:1.8;width:13px;height:13px;flex-shrink:0}
+.p2-map{height:clamp(170px,24vh,230px)}
+
+/* ── PAGE 3 — ΟΙΚΟΓΕΝΕΙΕΣ ── */
+#p3{background:linear-gradient(150deg,#FDFAF4,#F8F3E8,#F0E8D4)}
+.p3-inner{display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:660px;width:100%}
+.fam-name{font-family:'Playfair Display',serif;font-size:clamp(1.45rem,3.8vw,2.2rem);font-weight:400;color:var(--dark);line-height:1.25}
+.fam-name em{font-style:italic;color:var(--gold-d)}
+.fam-amp{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:var(--gold);margin:.15rem 0}
+.fam-and{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--light);margin:.7rem 0}
+.fam-rule{width:44px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);display:block;margin:.8rem auto}
+.fam-closing{font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,2.8vw,1.6rem);font-style:italic;color:var(--mid);margin-top:.8rem;line-height:1.65}
+
+/* ── PAGE 4 — ΛΙΣΤΑ ΓΑΜΟΥ ── */
+#p4{background:linear-gradient(150deg,#FAF5ED,#F3EBD8,#EBE0C5)}
+.p4-inner{display:flex;flex-direction:column;align-items:center;gap:.9rem;max-width:480px;width:100%}
+.gift-intro{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.75}
+.gift-card{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--gb);padding:2.2rem 2.4rem;width:100%;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.bank-badge{width:64px;height:64px;border-radius:50%;background:#003E8A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 18px rgba(0,62,138,.28)}
+.bank-badge span{color:#fff;font-size:.5rem;font-weight:700;letter-spacing:.07em;line-height:1.3}
+.bank-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--dark)}
+.iban-label{font-size:.54rem;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
+.iban-val{font-family:'Montserrat',sans-serif;font-size:.98rem;font-weight:500;color:var(--dark);letter-spacing:.07em}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:.55rem;margin-top:.4rem;
+  padding:.72rem 1.5rem;border:1px solid var(--gold);background:transparent;
+  font-family:'Montserrat',sans-serif;font-size:.62rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);cursor:pointer;transition:all .3s;
+}
+.copy-btn:hover,.copy-btn.copied{background:var(--gold);color:#fff}
+.copy-btn svg{stroke:currentColor;fill:none;stroke-width:1.8;width:12px;height:12px}
+
+/* ── PAGE 5 — ΦΩΤΟΓΡΑΦΙΑ + RSVP ── */
+#p5{background:linear-gradient(150deg,#FDF8F2,#F7F0E5,#EEE4D2)}
+.p5-inner{display:flex;flex-direction:column;align-items:center;gap:1rem;max-width:520px;width:100%}
+.couple-frame{width:clamp(120px,18vw,160px);aspect-ratio:3/4;overflow:hidden;border:1px solid var(--gb);flex-shrink:0}
+.couple-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.82rem;color:var(--light)}
+.rsvp-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.5vw,2.1rem);font-style:italic;color:var(--dark);line-height:1.2}
+.rsvp-note{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--mid);line-height:1.75}
+.rsvp-note strong{font-style:normal;font-weight:600;color:var(--dark)}
+.contacts{display:flex;flex-direction:column;gap:.65rem;width:100%;max-width:320px}
+.contact-card{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.85rem 1.2rem;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--gb);text-decoration:none;color:var(--dark);transition:all .3s}
+.contact-card:hover{background:rgba(201,169,110,.12);border-color:var(--gold)}
+.cc-ico{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,rgba(201,169,110,.13),rgba(232,213,163,.2));border:1px solid var(--gb);display:flex;align-items:center;justify-content:center}
+.cc-ico svg{stroke:var(--gold-d);fill:none;stroke-width:1.6;width:15px;height:15px}
+.cc-name{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);margin-bottom:.12rem;text-align:left}
+.cc-tel{font-family:'Playfair Display',serif;font-size:.98rem;font-style:italic;color:var(--dark);text-align:left}
+.rsvp-close{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--gold-d)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:500px){
+  .p1-map,.p2-map{height:150px}
+  .ci-row{padding:.65rem .75rem}
+  .gift-card{padding:1.6rem 1.4rem}
+  #navDots{right:.7rem}
+}
+@media(max-height:650px){
+  .p1-inner,.p2-inner,.p3-inner,.p4-inner,.p5-inner{gap:.5rem}
+  .p1-map,.p2-map{height:130px}
+  .divider{margin:.7rem auto}
+  .ci-list{gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+<!-- Music toggle button -->
+<button id="musicBtn" aria-label="Μουσική">
+  <div class="waves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</button>
+
+<div class="bg">
+  <div class="orb"></div><div class="orb"></div>
+  <div class="orb"></div><div class="orb"></div>
+</div>
+
+<!-- ══════════════════════════
+     ENVELOPE
+══════════════════════════ -->
+<div id="envScreen">
+  <p class="env-pre">14 Αυγούστου 2026</p>
+
+  <div class="env-container" id="envContainer">
+    <svg class="env-svg" viewBox="0 0 480 228" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="es" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="rgba(44,36,24,.13)"/>
+        </filter>
+      </defs>
+      <rect x=".5" y=".5" width="479" height="227" fill="#FDFAF4" stroke="#C9A96E" stroke-width=".8" filter="url(#es)"/>
+      <polygon points=".5,227.5 240,137 479.5,227.5" fill="rgba(201,169,110,.09)" stroke="rgba(201,169,110,.38)" stroke-width=".6"/>
+      <polygon points=".5,.5 .5,227.5 164,114" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.22)" stroke-width=".5"/>
+      <polygon points="479.5,.5 479.5,227.5 316,114" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.22)" stroke-width=".5"/>
+    </svg>
+
+    <div class="env-flap" id="envFlap">
+      <svg viewBox="0 0 480 136" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 480,0 240,136" fill="#F3EDE0"/>
+        <polygon points="0,0 480,0 240,136" fill="none" stroke="rgba(201,169,110,.38)" stroke-width=".7"/>
+        <line x1="0" y1=".4" x2="480" y2=".4" stroke="#C9A96E" stroke-width=".8"/>
+      </svg>
+    </div>
+
+    <div class="seal" id="seal">Π&amp;Ι</div>
+
+    <div class="env-inner" id="envInner">
+      <div class="env-inner-mono">Π &amp; Ι</div>
+      <div class="env-inner-date">14 · 08 · 2026</div>
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn">
+    Κάντε κλικ για να ανοίξετε
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
+
+<!-- ══════════════════════════
+     NAV DOTS
+══════════════════════════ -->
+<div id="navDots">
+  <div class="dot on" data-page="1"></div>
+  <div class="dot"    data-page="2"></div>
+  <div class="dot"    data-page="3"></div>
+  <div class="dot"    data-page="4"></div>
+  <div class="dot"    data-page="5"></div>
+</div>
+
+<!-- ══════════════════════════
+     MAIN INVITATION
+══════════════════════════ -->
+<div id="mainInv">
+
+  <!-- PAGE 1 · ΤΕΛΕΤΗ -->
+  <section class="page show" id="p1" style="opacity:1;transform:translateY(0)">
+    <div class="p1-inner">
+      <div class="p1-orn"><div class="p1-orn-dot"></div></div>
+      <p class="p1-invite">Με χαρά σας προσκαλούμε</p>
+      <h1 class="p1-big">στον γάμο μας</h1>
+      <div class="divider"><div class="diamond"></div></div>
+      <div class="ci-list">
+        <div class="ci-row">
+          <div class="ci-ico">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Ημερομηνία</div>
+            <div class="ci-val">Παρασκευή, 14 Αυγούστου 2026</div>
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-ico">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="ci-label">Τόπος Τελετής</div>
+            <div class="ci-val">Αίθουσα Μαρτύρων του Ιεχωβά Βαβαλάς</div>
+            <div class="ci-sub">Κέας &amp; Άνδρου, Καβάλα</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=40.943205325117475,24.424887243008694"
+         target="_blank" rel="noopener" class="cta-btn">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Οδηγίες
+      </a>
+
+    </div>
+    <div class="scroll-cue">
+      <span>Συνέχεια</span>
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- PAGE 2 · ΔΕΞΙΩΣΗ -->
+  <section class="page" id="p2">
+    <div class="p2-inner">
+      <span class="eyebrow">Στη συνέχεια</span>
+      <h2 class="sub-heading">Δεξίωση</h2>
+      <div class="divider"><div class="diamond"></div></div>
+      <p class="p2-intro">Θα ακολουθήσει δεξίωση στο</p>
+      <div class="venue-big">Εγνατία Palace</div>
+      <div class="venue-loc">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Κήπια, Καβάλα
+      </div>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=40.88395312947263,24.22595519330846"
+         target="_blank" rel="noopener" class="cta-btn">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Οδηγίες
+      </a>
+    </div>
+  </section>
+
+  <!-- PAGE 3 · ΟΙΚΟΓΕΝΕΙΕΣ -->
+  <section class="page" id="p3">
+    <div class="p3-inner">
+      <span class="eyebrow">Οι οικογένειες</span>
+      <div class="fam-name">Γιάνης <em>Μήτκος</em></div>
+      <span class="fam-amp">&amp;</span>
+      <div class="fam-name">Εσθήρ <em>Ζουρνατζή</em></div>
+      <div class="divider"><div class="diamond"></div></div>
+      <span class="fam-and">και</span>
+      <div class="fam-name">Σάκης <em>&amp;</em> Νικολέτα <em>Τσακπίνη</em></div>
+      <span class="fam-rule"></span>
+      <p class="fam-closing">θα χαρούμε πολύ να παραβρεθείτε!</p>
+    </div>
+  </section>
+
+  <!-- PAGE 4 · ΛΙΣΤΑ ΓΑΜΟΥ -->
+  <section class="page" id="p4">
+    <div class="p4-inner">
+      <span class="eyebrow">Προαιρετικά</span>
+      <h2 class="sub-heading">Λίστα Γάμου</h2>
+      <div class="divider"><div class="diamond"></div></div>
+      <p class="gift-intro">
+        Η παρουσία σας είναι το μεγαλύτερο δώρο.<br>
+        Για όσους επιθυμούν να μας τιμήσουν:
+      </p>
+      <div class="gift-card">
+        <div class="bank-name">Τράπεζα Πειραιώς</div>
+        <div class="iban-label">IBAN</div>
+        <div class="iban-val" id="ibanVal">GR50 0260 2250 0001 9020 1468 629</div>
+        <button class="copy-btn" id="copyBtn">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Αντιγραφή IBAN
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 · ΦΩΤΟΓΡΑΦΙΑ + RSVP -->
+  <section class="page" id="p5">
+    <div class="p5-inner">
+      <div class="couple-frame">
+        <img src="photo_zeygarioy.jpg" alt="Παναγιώτης &amp; Ισαβέλα">
+      </div>
+      <div class="photo-cap">Παναγιώτης &amp; Ισαβέλα</div>
+      <span class="eyebrow" style="margin-bottom:.4rem;margin-top:.4rem">Επιβεβαίωση Παρουσίας</span>
+      <h2 class="rsvp-title">Θα χαρούμε να σας δούμε!</h2>
+      <div class="divider"><div class="diamond"></div></div>
+      <p class="rsvp-note">
+        Παρακαλούμε ενημερώστε μας για την παρουσία σας<br>
+        έως <strong>1 Αυγούστου 2026</strong>
+      </p>
+      <div class="contacts">
+        <a href="tel:+306971686265" class="contact-card">
+          <div class="cc-ico">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <div class="cc-name">Παναγιώτης</div>
+            <div class="cc-tel">697 168 6265</div>
+          </div>
+        </a>
+        <a href="tel:+306986672873" class="contact-card">
+          <div class="cc-ico">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <div class="cc-name">Ισαβέλα</div>
+            <div class="cc-tel">698 667 2873</div>
+          </div>
+        </a>
+      </div>
+      <span class="rsvp-close">Σας περιμένουμε με χαρά</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function $(id){ return document.getElementById(id); }
+
+/* ── ENVELOPE ───────────────────── */
+let envOpened = false;
+function openEnvelope() {
+  if(envOpened) return;
+  envOpened = true;
+  const seal=_s('seal'),cont=_s('envContainer'),screen=_s('envScreen'),main=_s('mainInv'),dots=_s('navDots');
+  function _s(id){return document.getElementById(id)}
+  $('openBtn').style.pointerEvents='none';
+  cont.style.cursor='default';
+  seal.style.transition='transform .5s ease,opacity .5s ease';
+  seal.style.transform='translateX(-50%) scale(0) rotate(200deg)';
+  seal.style.opacity='0';
+  setTimeout(()=>cont.classList.add('open'),500);
+  setTimeout(()=>screen.classList.add('fade-out'),3000);
+  setTimeout(()=>{
+    screen.style.display='none';
+    main.style.display='block';
+    main.offsetHeight;
+    main.classList.add('visible');
+    dots.style.display='flex';
+    addListeners();
+    startMusic();
+  },3800);
+}
+$('openBtn').addEventListener('click',openEnvelope);
+$('envContainer').addEventListener('click',openEnvelope);
+
+/* ── PAGE TRANSITIONS ───────────── */
+let cur=1,total=5,busy=false;
+function goTo(n,dir){
+  if(busy||n<1||n>total||n===cur)return;
+  busy=true;
+  const out=$('p'+cur),inp=$('p'+n),dy=dir==='next'?-38:38;
+  out.style.transition='opacity .42s ease,transform .42s ease';
+  out.style.opacity='0';
+  out.style.transform='translateY('+dy+'px)';
+  inp.style.transition='none';
+  inp.style.opacity='0';
+  inp.style.transform='translateY('+(-dy)+'px)';
+  inp.style.display='flex';
+  setTimeout(()=>{
+    out.style.display='none';
+    out.style.opacity='';
+    out.style.transform='';
+    inp.offsetHeight;
+    inp.style.transition='opacity .48s ease,transform .48s ease';
+    inp.style.opacity='1';
+    inp.style.transform='translateY(0)';
+    cur=n;
+    updateDots();
+    setTimeout(()=>{busy=false;},480);
+  },420);
+}
+function updateDots(){
+  document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.page===cur));
+}
+document.querySelectorAll('.dot').forEach(d=>{
+  d.addEventListener('click',()=>{const n=+d.dataset.page;goTo(n,n>cur?'next':'prev');});
+});
+
+/* ── INPUT EVENTS ───────────────── */
+let lastW=0,tsY=0;
+function onWheel(e){
+  e.preventDefault();
+  const now=Date.now();
+  if(now-lastW<850)return;
+  lastW=now;
+  if(e.deltaY>12)goTo(cur+1,'next');
+  else if(e.deltaY<-12)goTo(cur-1,'prev');
+}
+function onTStart(e){tsY=e.touches[0].clientY;}
+function onTEnd(e){const d=tsY-e.changedTouches[0].clientY;if(Math.abs(d)>52)goTo(cur+(d>0?1:-1),d>0?'next':'prev');}
+function onKey(e){
+  if(e.key==='ArrowDown'||e.key==='PageDown')goTo(cur+1,'next');
+  if(e.key==='ArrowUp'||e.key==='PageUp')goTo(cur-1,'prev');
+}
+function addListeners(){
+  const inv=$('mainInv');
+  inv.addEventListener('wheel',onWheel,{passive:false});
+  inv.addEventListener('touchstart',onTStart,{passive:true});
+  inv.addEventListener('touchend',onTEnd,{passive:true});
+  document.addEventListener('keydown',onKey);
+}
+
+/* ── MUSIC ──────────────────────── */
+const audio   = $('bgMusic');
+const musicBtn= $('musicBtn');
+function startMusic(){
+  audio.volume = 0;
+  audio.play().then(()=>{
+    musicBtn.style.display='flex';
+    // fade in volume smoothly
+    let v=0;
+    const fade=setInterval(()=>{
+      v=Math.min(v+0.02,0.65);
+      audio.volume=v;
+      if(v>=0.65)clearInterval(fade);
+    },80);
+  }).catch(()=>{
+    /* autoplay blocked — show button for manual start */
+    musicBtn.style.display='flex';
+    musicBtn.classList.add('paused');
+  });
+}
+musicBtn.addEventListener('click',()=>{
+  if(audio.paused){
+    audio.play();
+    musicBtn.classList.remove('paused');
+  } else {
+    audio.pause();
+    musicBtn.classList.add('paused');
+  }
+});
+
+/* ── COPY IBAN ──────────────────── */
+$('copyBtn').addEventListener('click',()=>{
+  const raw=$('ibanVal').textContent.replace(/\s/g,'');
+  const btn=$('copyBtn');
+  const done=()=>{
+    btn.classList.add('copied');
+    btn.innerHTML='Αντιγράφηκε';
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Αντιγραφή IBAN';
+    },2200);
+  };
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(raw).then(done).catch(()=>{fallbackCopy(raw);done();});
+  } else {
+    fallbackCopy(raw);done();
+  }
+});
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();
+  document.execCommand('copy');document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
