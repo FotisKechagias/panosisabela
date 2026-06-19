@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Παναγιώτης &amp; Ισαβέλα — Γαμήλια Πρόσκληση</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23FDFAF4'/><circle cx='32' cy='32' r='30' fill='none' stroke='%23C9A96E' stroke-width='2'/><text x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23A8854A'>&#928;&amp;&#921;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -90,11 +91,25 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
 .dot{width:7px;height:7px;border-radius:50%;background:rgba(201,169,110,.28);border:1px solid rgba(201,169,110,.5);cursor:pointer;transition:all .3s}
 .dot.on{background:var(--gold);transform:scale(1.5);border-color:var(--gold)}
 
+/* ── PHOTO PANEL ── */
+#photoPanel{
+  position:fixed;left:0;top:0;width:42%;height:100%;z-index:48;
+  opacity:0;pointer-events:none;transition:opacity 1.2s ease .5s;
+}
+#photoPanel.visible{opacity:1}
+#photoPanel img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+#photoPanel::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 65%,#FDFAF4 100%);
+}
+@media(max-width:768px){#photoPanel{display:none}}
+
 /* ── PAGES ── */
 #mainInv{position:fixed;inset:0;z-index:50;opacity:0;pointer-events:none;transition:opacity .7s ease}
 #mainInv.visible{opacity:1;pointer-events:all}
-.page{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow:hidden;text-align:center}
+.page{position:fixed;left:42%;right:0;top:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow:hidden;text-align:center}
 .page.show{display:flex}
+@media(max-width:768px){.page{left:0}}
 
 /* ── SHARED ── */
 .eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.44em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.85rem}
@@ -227,11 +242,16 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
   <div class="orb"></div><div class="orb"></div>
 </div>
 
+<!-- Photo panel (left side) -->
+<div id="photoPanel">
+  <img src="photo_zeygarioy.jpg" alt="Παναγιώτης &amp; Ισαβέλα">
+</div>
+
 <!-- ══════════════════════════
      ENVELOPE
 ══════════════════════════ -->
 <div id="envScreen">
-  <p class="env-pre">14 Αυγούστου 2025</p>
+  <p class="env-pre">14 Αυγούστου 2026</p>
 
   <div class="env-container" id="envContainer">
     <svg class="env-svg" viewBox="0 0 480 228" xmlns="http://www.w3.org/2000/svg">
@@ -258,7 +278,7 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
 
     <div class="env-inner" id="envInner">
       <div class="env-inner-mono">Π &amp; Ι</div>
-      <div class="env-inner-date">14 · 08 · 2025</div>
+      <div class="env-inner-date">14 · 08 · 2026</div>
     </div>
   </div>
 
@@ -298,7 +318,7 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
           </div>
           <div>
             <div class="ci-label">Ημερομηνία</div>
-            <div class="ci-val">Παρασκευή, 14 Αυγούστου 2025</div>
+            <div class="ci-val">Παρασκευή, 14 Αυγούστου 2026</div>
           </div>
         </div>
         <div class="ci-row">
@@ -307,7 +327,7 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
           </div>
           <div>
             <div class="ci-label">Τόπος Τελετής</div>
-            <div class="ci-val">Αίθουσα Μαρτύρων του Ιεχωβά Βαβαλάς</div>
+            <div class="ci-val">Αίθουσα Μαρτύρων του Ιεχωβά Καβάλας</div>
             <div class="ci-sub">Κέας &amp; Άνδρου, Καβάλα</div>
           </div>
         </div>
@@ -394,7 +414,7 @@ html,body{height:100%;overflow:hidden;font-family:'Montserrat',sans-serif;backgr
       <div class="divider"><div class="diamond"></div></div>
       <p class="rsvp-note">
         Παρακαλούμε ενημερώστε μας για την παρουσία σας<br>
-        έως <strong>1 Αυγούστου 2025</strong>
+        έως <strong>1 Αυγούστου 2026</strong>
       </p>
       <div class="contacts">
         <a href="tel:+306971686265" class="contact-card">
@@ -437,17 +457,18 @@ function openEnvelope() {
   seal.style.transition='transform .5s ease,opacity .5s ease';
   seal.style.transform='translateX(-50%) scale(0) rotate(200deg)';
   seal.style.opacity='0';
-  setTimeout(()=>cont.classList.add('open'),380);
-  setTimeout(()=>screen.classList.add('fade-out'),1750);
+  setTimeout(()=>cont.classList.add('open'),500);
+  setTimeout(()=>screen.classList.add('fade-out'),3000);
   setTimeout(()=>{
     screen.style.display='none';
     main.style.display='block';
     main.offsetHeight;
     main.classList.add('visible');
     dots.style.display='flex';
+    $('photoPanel').classList.add('visible');
     addListeners();
     startMusic();
-  },2450);
+  },3800);
 }
 $('openBtn').addEventListener('click',openEnvelope);
 $('envContainer').addEventListener('click',openEnvelope);
